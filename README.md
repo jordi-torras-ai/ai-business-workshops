@@ -2,6 +2,8 @@
 
 **Jordi Torras**
 
+[Open all workshops](https://jordi-torras-ai.github.io/ai-business-workshops/)
+
 ## [Workshop 1 — Predicting hotel cancellations](https://jordi-torras-ai.github.io/ai-business-workshops/01-predicting-hotel-cancellations/)
 
 INN Hotels Group lets guests reserve a room without paying in advance. Cancellations have risen. How could the hotel use a prediction about a new booking?
@@ -12,6 +14,18 @@ The workshop has three prompts. Each one has a **Copy** button.
 2. Train a model and move the threshold to compare false alarms with missed cancellations.
 3. Enter a new booking and see how the estimated probability changes.
 
-[Open all workshops](https://jordi-torras-ai.github.io/ai-business-workshops/) · [Read the prompts on GitHub](workshops/01-predicting-hotel-cancellations.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/mariyamalshatta/inn-hotels-group)
+[Read the prompts on GitHub](workshops/01-predicting-hotel-cancellations.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/mariyamalshatta/inn-hotels-group)
 
 The hotel scenario is fictional. The booking data comes from Mariyam Al Shatta’s INN Hotels Group dataset on Kaggle.
+
+## [Workshop 2 — Investing in Hollywood](https://jordi-torras-ai.github.io/ai-business-workshops/02-investing-in-hollywood/)
+
+It’s January 1997. A film investment fund can back one of two Hollywood productions. What can earlier releases tell the partners about their options?
+
+1. Explore film budgets and box office revenue. See how missing values and exceptional films affect the averages.
+2. Compare ticket sales per dollar spent on production across budgets, genres and time periods.
+3. Vote for Project A or B, then compare your choice with the model’s estimates and the actual results.
+
+[Read the prompts on GitHub](workshops/02-investing-in-hollywood.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata)
+
+The investment decision is fictional. Both films are real. The figures come from the TMDB 5000 Movie Dataset.

@@ -32,6 +32,15 @@ p { margin: 12px 0 }
 code { background: #eff2f5; border-radius: 5px; font: .88em/1.55 ui-monospace, Menlo, Consolas, monospace; padding: 2px 5px; overflow-wrap: anywhere }
 pre { position: relative; background: #f5f7f9; border-radius: 7px; padding: 21px 83px 20px 21px; white-space: pre-wrap; overflow-wrap: anywhere }
 pre code { display: block; padding: 0; background: none; font-size: 14.5px }
+article table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; margin: 1.2em 0; table-layout: fixed; font-size: .95em }
+article th, article td { padding: .52em .8em; border-bottom: 1px solid #d6dee6; vertical-align: middle; overflow-wrap: anywhere }
+article th { color: #142e43; background: #edf2f6 }
+article th:first-child { text-align: left }
+article tbody tr:nth-child(even) { background: #f7f9fb }
+article td:first-child, article th:first-child { width: 33%; font-weight: 550 }
+@media (max-width: 560px) {
+  article th, article td { padding: .45em .35em; font-size: 13px }
+}
 button { position: absolute; top: 10px; right: 10px; font-size: 13px; font-weight: 560; background: #fff; border: 1px solid #c8d0d7; border-radius: 6px; color: #294253; padding: 7px 10px; cursor: pointer }
 button:hover { background: #e5edf6 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -64,5 +73,6 @@ button:hover { background: #e5edf6 }
   main { border: none; margin: 0 }
   header, button { display: none }
   pre { padding: 10px; break-inside: avoid }
+  table { break-inside: avoid }
   h2 { break-after: avoid }
 }
