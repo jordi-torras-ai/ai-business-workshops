@@ -45,7 +45,7 @@ Run the script, test the app and give me the local link.
 
 ## 3. Search the airline’s FAQs
 
-In a test run, we found **329 distinct questions with answers** in the [Ryanair Help Centre](https://help.ryanair.com/hc/en-gb). The count can change as the airline updates its help centre.
+We’ll ask Codex to find the best way to crawl the [Ryanair Help Centre](https://help.ryanair.com/hc/en-gb) and collect the FAQs for our search tool.
 
 ```text
 Write a new Python script that adds a search page to the app.
