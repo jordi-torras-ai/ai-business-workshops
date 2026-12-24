@@ -10,14 +10,14 @@ await rm(site, { recursive: true, force: true });
 await mkdir(site);
 const items = [];
 
-function page(title, body, scripts = '') {
+function page(title, body, scripts = '', extraCSS = '') {
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(title)} · Jordi Torras</title>
-  <style>${css}</style>
+  <style>${css}${extraCSS}</style>
 </head>
 <body>
   <main>${body}</main>
@@ -37,13 +37,19 @@ for (const file of files) {
   const dir = site + '/' + slug;
   const title = heading.text;
   const lesson = marked.parser(tokens).replace(/<h2>(\d+)\. /g, '<h2 id="step-$1">$1. ');
+  let scripts = `<script>${js}</script>`;
+  let extraCSS = '';
+  if (slug === '04-predicting-customer-churn') {
+    scripts += `<script>${await readFile('retention.js', 'utf8')}</script>`;
+    extraCSS = await readFile('retention.css', 'utf8');
+  }
   const html = page(title, `
     <header>
       <a class="back" href="../">← All workshops</a>
       <a download href="./${file}">Markdown ↓</a>
     </header>
     <article>${lesson}</article>
-    <span id="status" role="status" class="visually-hidden"></span>`, `<script>${js}</script>`);
+    <span id="status" role="status" class="visually-hidden"></span>`, scripts, extraCSS);
   await mkdir(dir);
   await writeFile(dir + '/index.html', html);
   await copyFile('workshops/' + file, dir + '/' + file);

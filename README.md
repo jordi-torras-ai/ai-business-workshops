@@ -40,3 +40,16 @@ We’re an insurance company. We want to predict what the market will charge for
 4. Enter a person’s details in an HTML app and choose a model to predict medical costs.
 
 [Read the prompts on GitHub](workshops/03-predicting-medical-costs.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/willianoliveiragibin/healthcare-insurance)
+
+## [Workshop 4 — Predicting customer churn](https://jordi-torras-ai.github.io/ai-business-workshops/04-predicting-customer-churn/)
+
+We’re a bank. We want to predict which customers are likely to leave.
+
+1. Download the CSV from Kaggle and review the columns.
+2. Explore how churn varies across customers.
+3. Compare logistic regression, a decision tree, a random forest and XGBoost.
+4. Enter a customer’s details in a local HTML app and choose a model to estimate the probability of leaving.
+
+For the class discussion, choose an offer for each group of customers based on their value and their risk of leaving. The table shows how much the bank would spend.
+
+[Read the prompts on GitHub](workshops/04-predicting-customer-churn.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/gauravtopre/bank-customer-churn-dataset)

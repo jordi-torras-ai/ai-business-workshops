@@ -1,0 +1,29 @@
+.retention { margin-bottom: 0 }
+.retention caption { text-align: left; margin-bottom: 14px; color: #43566b }
+.retention th:first-child, .retention td:first-child { width: 21% }
+.retention td, .retention th { padding: .6em .5em }
+.retention select {
+  width: 100%; font: inherit; font-size: 16px; font-weight: 550; padding: 9px;
+  border: 1px solid #c8d0d7; border-radius: 6px; cursor: pointer;
+  color: #43566b; background-color: white;
+}
+.retention select:focus-visible { outline: 3px solid #0b79bd; outline-offset: 2px }
+.retention select[data-offer="1"] { color: #005861; background-color: #e4f6f4; border-color: #8bc6c0 }
+.retention select[data-offer="2"] { color: #893b00; background-color: #fff0dc; border-color: #eeb36a }
+.retention-total {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px; margin: 0 0 22px; background: #142e43; color: white; border-radius: 0 0 6px 6px;
+}
+.retention-total output { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; font-variant-numeric: tabular-nums }
+.retention-total strong { font-size: 1.18em }
+.retention-total button { position: static }
+@media screen and (max-width: 700px) {
+  .retention, .retention caption, .retention tbody, .retention tr { display: block }
+  .retention thead { display: none }
+  .retention td:first-child { display: block; width: auto; font-size: 16px; background: #edf2f6 }
+  .retention td:first-child::before { content: 'Risk of leaving · ' }
+  .retention td:not(:first-child) {
+    display: grid; align-items: center; grid-template-columns: 1fr minmax(133px, 49%); gap: 6px; font-size: 15px;
+  }
+  .retention td:not(:first-child)::before { content: attr(data-value) }
+}
