@@ -47,6 +47,15 @@ for (const file of files) {
   await mkdir(dir);
   await writeFile(dir + '/index.html', html);
   await copyFile('workshops/' + file, dir + '/' + file);
+  // Keep the original Workshop 3 link working for earlier copies of the slides.
+  if (slug === '03-predicting-medical-costs') {
+    const previous = site + '/03-predicting-life-insurance-premiums';
+    await mkdir(previous);
+    await writeFile(previous + '/index.html', `<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>${escape(title)}</title>
+<meta http-equiv="refresh" content="0;url=../${slug}/">
+<a href="../${slug}/">${escape(title)}</a></html>`);
+  }
   const [number, ...rest] = title.split(' — ');
   items.push(`<section class="listing">
       <div class="eyebrow">${escape(number)}</div>
