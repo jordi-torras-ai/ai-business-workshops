@@ -89,10 +89,10 @@ INN Hotels wants to sort guest emails in several languages and draft replies for
 
 ## [Workshop 8 — Automating sales lead management](https://jordi-torras-ai.github.io/ai-business-workshops/08-automating-sales-lead-management/)
 
-An AI consultancy wants to turn incoming sales enquiries into company, lead and message records.
+An AI consultancy wants to identify incoming leads and understand what each sender is asking for.
 
-1. Use Codex in Google Chrome to connect a sales alias through the Gmail API and verify an incoming test email.
-2. Build a local CRM with Laravel, Filament and PostgreSQL. Check for new enquiries manually and every minute.
-3. Estimate what it would cost to run the application for a sales team and compare it with buying a CRM.
+1. Use Codex in Google Chrome to connect a Gmail sales alias, verify delivery and set up an OpenAI project key that expires within six hours.
+2. Build a local CRM with Laravel, Filament and PostgreSQL. Check for email every minute, research each new company once and use OpenAI to summarise and classify each message.
+3. Estimate monthly costs, including OpenAI usage, and compare running the application with buying a CRM.
 
 [Read the prompts on GitHub](workshops/08-automating-sales-lead-management.md)
