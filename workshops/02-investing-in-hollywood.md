@@ -103,9 +103,19 @@ leading actress. For every film, calculate each person’s median
 using only films from earlier calendar years. For cast members,
 count only roles among the first three billed.
 
-“Show predictions” should display the estimated multiples and
-revenue. Keep the titles, names and actual results hidden until
-I click “Reveal films”, then compare the forecasts with reality.
+Add two buttons to the report.
+
+“Show predictions” displays the predicted box office multiple
+and revenue for each project.
+
+“Reveal films” shows which film is Project A and which is Project B.
+Keep each project label next to its film title. Show the director,
+leading actor and leading actress, and include the original
+theatrical poster if available. Compare predicted and actual
+box office revenue and multiples side by side.
+
+Keep both projects anonymous and the posters and actual results
+hidden until I click “Reveal films”.
 
 Run the script, test both buttons and give me a link to the report
 without revealing the answers in the chat.
