@@ -29,3 +29,16 @@ It’s January 1997. A film investment fund can back one of two Hollywood produc
 [Read the prompts on GitHub](workshops/02-investing-in-hollywood.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata)
 
 The investment decision is fictional. Both films are real. The figures come from the TMDB 5000 Movie Dataset.
+
+## [Workshop 3 — Predicting life insurance premiums](https://jordi-torras-ai.github.io/ai-business-workshops/03-predicting-life-insurance-premiums/)
+
+An Ohio insurer has quoted $47 a month. A broker says a competitor could offer less. Can we estimate the missing price accurately enough to justify a discount?
+
+1. Download a CSV of 248 life insurance profiles and set aside six ages for testing.
+2. Explore how the monthly premium varies with age, coverage and tobacco use.
+3. Compare linear regression, a decision tree, a random forest and XGBoost by prediction error and model complexity.
+4. Choose an applicant and a model, compare the estimate with our offer and reveal the published premium.
+
+[Read the prompts on GitHub](workshops/03-predicting-life-insurance-premiums.md) · [View the rate comparison on Nectar](https://nectarinsure.com/articles/life-insurance-data-and-underwriting)
+
+The negotiation is fictional. The competitor’s premiums come from the Ohio whole life rate tables published by Nectar.
