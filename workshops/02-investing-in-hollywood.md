@@ -114,10 +114,9 @@ leading actor and leading actress, and include the original
 theatrical poster if available. Compare predicted and actual
 box office revenue and multiples side by side.
 
-After the reveal, show a bar chart ranking every feature by its
-importance to XGBoost. Use total gain and group categories from
-the same feature. Explain how much the model relied on budget
-compared with the track records of the director and lead actors.
+After the reveal, show a bar chart with the importance of each
+feature. Did the model rely more on budget or on the past results
+of the director and lead actors? Explain briefly in plain English.
 
 Keep both projects anonymous and the posters and actual results
 hidden until I click “Reveal films”.

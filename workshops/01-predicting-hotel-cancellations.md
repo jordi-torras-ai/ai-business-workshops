@@ -59,9 +59,8 @@ In a separate section of the report, explain what false positives
 and false negatives mean for the front desk, what each mistake
 could cost the hotel and which metric matters most here.
 
-Add a bar chart ranking every booking feature by its importance
-to XGBoost. Use total gain, group categories from the same feature
-and explain in plain English which details the model relies on most.
+Show a bar chart with the importance of each booking detail.
+Explain in plain English which details the model relies on most.
 
 Run the script, test the slider and give me a link to the report.
 ```

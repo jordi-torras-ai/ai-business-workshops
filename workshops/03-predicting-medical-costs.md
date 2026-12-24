@@ -42,8 +42,7 @@ Write a new Python script that predicts the charges column using
 linear regression, a decision tree, a random forest and XGBoost.
 
 Train and test all four models on the same split of the data.
-Save the models, their preprocessing and the original test data
-with the actual charges so we can reuse them in the next steps.
+Save the models and their preprocessing for the next steps.
 
 Generate a standalone HTML report comparing MAE, RMSE and R²
 in one table. Explain each measure in plain English and show
@@ -57,19 +56,15 @@ Run the script and give me a link to the report.
 ## 4. Which features matter most to each model?
 
 ```text
-Write a new Python script that uses the four saved models and
-the same test data to generate a standalone HTML report.
+Write a new Python script that uses the four saved models to
+generate a standalone HTML report.
 
-Show one labelled bar chart per model with the weight or
-importance of every feature. For linear regression, show the
-signed coefficients and explain what they mean for medical costs.
-For each tree model, show its feature importance scores and
-explain how to read them.
+Show one bar chart per model with the weight or importance it
+gives each feature. For linear regression, keep the positive
+and negative signs on the weights.
 
-Compare all four models on the same scale. Shuffle one original
-feature at a time in the test data and show the average increase
-in MAE in dollars over several shuffles. Put the results side by
-side. Do the models agree on which features matter most?
+Briefly explain in plain English which features each model
+relies on most to predict medical costs.
 
 Run the script and give me a link to the report.
 ```

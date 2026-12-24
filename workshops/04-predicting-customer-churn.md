@@ -44,8 +44,7 @@ using logistic regression, a decision tree, a random forest and
 XGBoost.
 
 Train and test all four models on the same split of the data.
-Save the models, their preprocessing and the original test data
-with the actual churn outcomes for the next steps.
+Save the models and their preprocessing for the next steps.
 
 Have the script generate a standalone HTML report comparing
 accuracy, precision, recall and F1 score in one table. Classify
@@ -61,20 +60,15 @@ Run the script and give me a link to the report.
 ## 4. Which features matter most to each model?
 
 ```text
-Write a new Python script that uses the four saved models and
-the same test data to generate a standalone HTML report.
+Write a new Python script that uses the four saved models to
+generate a standalone HTML report.
 
-Show one labelled bar chart per model with the weight or
-importance of every feature. For logistic regression, show the
-signed coefficients and explain what they mean for churn risk.
-For each tree model, show its feature importance scores and
-explain how to read them.
+Show one bar chart per model with the weight or importance it
+gives each feature. For logistic regression, keep the positive
+and negative signs on the weights.
 
-Compare all four models on the same scale. Shuffle one original
-feature at a time in the test data and show the average drop in
-F1 score over several shuffles. Keep the 50% threshold. Put the
-results side by side. Do the models agree on which features
-matter most?
+Briefly explain in plain English which features each model
+relies on most to predict customer churn.
 
 Run the script and give me a link to the report.
 ```
