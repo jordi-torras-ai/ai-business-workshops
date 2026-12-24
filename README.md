@@ -66,3 +66,13 @@ Train three neural networks to read handwritten digits and follow a prediction f
 4. Export the drawing and selected network to Excel. Edit a pixel and watch the formulas recalculate the prediction.
 
 [Read the prompts on GitHub](workshops/05-recognising-handwritten-digits.md) · [View the dataset in Keras](https://keras.io/api/datasets/mnist/)
+
+## [Workshop 6 — Building a semantic search system](https://jordi-torras-ai.github.io/ai-business-workshops/06-building-a-semantic-search-system/)
+
+Passengers often use different words from the airline’s help centre. Can we still find the right FAQ?
+
+1. Type a sentence and inspect its 384 numbers.
+2. Compare two embeddings and calculate their cosine similarity.
+3. Search the English Ryanair FAQs and compare the three closest matches.
+
+[Read the prompts on GitHub](workshops/06-building-a-semantic-search-system.md) · [Ryanair Help Centre](https://help.ryanair.com/hc/en-gb) · [Embedding model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
