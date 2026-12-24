@@ -43,6 +43,10 @@ for (const file of files) {
     scripts += `<script>${await readFile('retention.js', 'utf8')}</script>`;
     extraCSS = await readFile('retention.css', 'utf8');
   }
+  if (slug === '08-automating-sales-lead-management') {
+    scripts += `<script>${await readFile('sales.js', 'utf8')}</script>`;
+    extraCSS = await readFile('sales.css', 'utf8');
+  }
   const html = page(title, `
     <header>
       <a class="back" href="../">← All workshops</a>

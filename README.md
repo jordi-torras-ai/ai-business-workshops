@@ -86,3 +86,13 @@ INN Hotels wants to sort guest emails in several languages and draft replies for
 3. Process 100 fictional emails, review the results in a dashboard and estimate the API cost per email.
 
 [Read the prompts on GitHub](workshops/07-hotel-reception-assistant.md) · [OpenAI API pricing](https://developers.openai.com/api/docs/pricing/)
+
+## [Workshop 8 — Automating sales lead management](https://jordi-torras-ai.github.io/ai-business-workshops/08-automating-sales-lead-management/)
+
+An AI consultancy wants to turn incoming sales enquiries into company, lead and message records.
+
+1. Use Codex in Google Chrome to connect a sales alias through the Gmail API and verify an incoming test email.
+2. Build a local CRM with Laravel, Filament and PostgreSQL. Check for new enquiries manually and every minute.
+3. Estimate what it would cost to run the application for a sales team and compare it with buying a CRM.
+
+[Read the prompts on GitHub](workshops/08-automating-sales-lead-management.md)
