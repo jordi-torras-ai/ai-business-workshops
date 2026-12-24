@@ -32,6 +32,8 @@ The investment decision is fictional. Both films are real. The figures come from
 
 ## [Workshop 3 — Predicting medical costs](https://jordi-torras-ai.github.io/ai-business-workshops/03-predicting-medical-costs/)
 
+We’re an insurance company. We want to predict what the market will charge for medical care.
+
 1. Download the CSV from Kaggle and review the columns.
 2. Explore the data with charts.
 3. Compare linear regression, a decision tree, a random forest and XGBoost.

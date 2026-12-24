@@ -2,7 +2,9 @@
 
 *Jordi Torras*
 
-We’ll use [Healthcare Insurance on Kaggle](https://www.kaggle.com/datasets/willianoliveiragibin/healthcare-insurance) to predict medical costs. The file `insurance.csv` contains 1,338 records.
+We’re an insurance company. We want to predict what the market will charge for medical care.
+
+[Healthcare Insurance on Kaggle](https://www.kaggle.com/datasets/willianoliveiragibin/healthcare-insurance) · `insurance.csv` · 1,338 records
 
 ## 1. Download the CSV
 
