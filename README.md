@@ -11,7 +11,7 @@ INN Hotels Group lets guests reserve a room without paying in advance. Cancellat
 The workshop has three prompts. Each one has a **Copy** button.
 
 1. Explore how often guests cancel and what the bookings have in common.
-2. Train a model and move the threshold to compare false alarms with missed cancellations.
+2. Train XGBoost, see which booking details matter most and adjust the threshold to compare false alarms with missed cancellations.
 3. Enter a new booking and see how the estimated probability changes.
 
 [Read the prompts on GitHub](workshops/01-predicting-hotel-cancellations.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/mariyamalshatta/inn-hotels-group)
@@ -24,7 +24,7 @@ It’s January 1997. A film investment fund can back one of two Hollywood produc
 
 1. Explore film budgets and box office revenue. See how missing values and exceptional films affect the averages.
 2. Compare ticket sales per dollar spent on production across budgets, genres and time periods.
-3. Vote for Project A or B, then compare your choice with the model’s estimates and the actual results.
+3. Vote for Project A or B, compare the forecasts with actual results and see which features mattered most to the model.
 
 [Read the prompts on GitHub](workshops/02-investing-in-hollywood.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata)
 
@@ -37,7 +37,8 @@ We’re an insurance company. We want to predict what the market will charge for
 1. Download the CSV from Kaggle and review the columns.
 2. Explore the data with charts.
 3. Compare linear regression, a decision tree, a random forest and XGBoost.
-4. Enter a person’s details in an HTML app and choose a model to predict medical costs.
+4. Compare the features each model relies on to predict medical costs.
+5. Enter a person’s details in an HTML app and choose a model to predict medical costs.
 
 [Read the prompts on GitHub](workshops/03-predicting-medical-costs.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/willianoliveiragibin/healthcare-insurance)
 
@@ -48,8 +49,9 @@ We’re a bank. We want to predict which customers are likely to leave.
 1. Download the CSV from Kaggle and review the columns.
 2. Explore how churn varies across customers.
 3. Compare logistic regression, a decision tree, a random forest and XGBoost.
-4. Enter a customer’s details in a local HTML app and choose a model to estimate the probability of leaving.
+4. Compare the features each model relies on to predict churn.
+5. Enter a customer’s details in a local HTML app and choose a model to estimate the probability of leaving.
 
-In the [promotion simulator](https://jordi-torras-ai.github.io/ai-business-workshops/04-predicting-customer-churn/#simulator), set the loss per customer, the cost of each offer and the total budget. Choose an offer for each group and see whether the bank can afford the plan.
+In the [promotion simulator](https://jordi-torras-ai.github.io/ai-business-workshops/04-predicting-customer-churn/#simulator), adjust customer values, promotion costs, effectiveness and the budget. Choose an offer for each group and compare the total expected loss with what the bank would lose by doing nothing.
 
 [Read the prompts on GitHub](workshops/04-predicting-customer-churn.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/gauravtopre/bank-customer-churn-dataset)

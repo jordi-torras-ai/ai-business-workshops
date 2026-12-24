@@ -44,7 +44,8 @@ using logistic regression, a decision tree, a random forest and
 XGBoost.
 
 Train and test all four models on the same split of the data.
-Save the models and their preprocessing for the next step.
+Save the models, their preprocessing and the original test data
+with the actual churn outcomes for the next steps.
 
 Have the script generate a standalone HTML report comparing
 accuracy, precision, recall and F1 score in one table. Classify
@@ -57,7 +58,28 @@ would mean for the bank.
 Run the script and give me a link to the report.
 ```
 
-## 4. Predict churn for one customer
+## 4. Which features matter most to each model?
+
+```text
+Write a new Python script that uses the four saved models and
+the same test data to generate a standalone HTML report.
+
+Show one labelled bar chart per model with the weight or
+importance of every feature. For logistic regression, show the
+signed coefficients and explain what they mean for churn risk.
+For each tree model, show its feature importance scores and
+explain how to read them.
+
+Compare all four models on the same scale. Shuffle one original
+feature at a time in the test data and show the average drop in
+F1 score over several shuffles. Keep the 50% threshold. Put the
+results side by side. Do the models agree on which features
+matter most?
+
+Run the script and give me a link to the report.
+```
+
+## 5. Predict churn for one customer
 
 ```text
 Write a new Python script that uses the saved models to generate
@@ -76,11 +98,15 @@ as the four Python models and give me a link to the app.
 
 ## Who should get a promotion?
 
-Each group has **100 customers**. The amount at risk is the profit the bank expects to lose if it does nothing. All figures are examples.
+This simulation uses **900 fictional customers**. All figures are classroom assumptions, independent of the Kaggle data and the models above.
 
 <div class="retention-example">
 
-The bank has **€10,000** to spend. It can do nothing, spend **€10** per customer on **Promotion 1** or spend **€50** per customer on **Promotion 2**.
+**Effectiveness** is the percentage of customers who would have left but stay because of the offer.
+
+The bank has **€10,000** to spend. Promotion 1 costs **€10** per customer and is **20%** effective. Promotion 2 costs **€50** and is **50%** effective. The bank pays for everyone who gets an offer.
+
+Each cell represents **100 customers** with the same value and risk of leaving. The nine cells cover **900 customers** in total.
 
 | Risk of leaving | Low value (€50) | Medium value (€200) | High value (€500) |
 | --- | --- | --- | --- |
@@ -90,11 +116,18 @@ The bank has **€10,000** to spend. It can do nothing, spend **€10** per cust
 
 **Total spend is €8,000** for 300 customers on Promotion 1 and 100 on Promotion 2. That leaves **€2,000** in the budget.
 
-Look at the row with a **60% risk of leaving**. Without an offer, we expect 60 customers in each group to leave. That puts €3,000 of profit at risk in the low-value group, €12,000 in the medium-value group and €30,000 in the high-value group.
+| Expected outcome | Do nothing | Selected offers |
+| --- | ---: | ---: |
+| Customers who leave | 300 | 246 |
+| Lost profit | €75,000 | €53,400 |
+| Promotion costs | €0 | €8,000 |
+| **Total expected loss** | **€75,000** | **€61,400** |
 
-For the 100 high-value customers at high risk, Promotion 2 costs €4,000 more than Promotion 1. At €500 per customer, **eight more customers would have to stay** to cover the extra cost.
+The bank expects to **save €13,600** compared with doing nothing.
 
-[Try the interactive simulator](https://jordi-torras-ai.github.io/ai-business-workshops/04-predicting-customer-churn/#simulator) with different customer values, promotion costs and budgets.
+In the high-risk, high-value group, we expect 60 customers to leave without an offer, 48 with Promotion 1 and 30 with Promotion 2. At €500 per customer, Promotion 2 needs to keep eight more customers than Promotion 1 to cover the extra €4,000.
+
+[Try the interactive simulator](https://jordi-torras-ai.github.io/ai-business-workshops/04-predicting-customer-churn/#simulator) with different customer values, promotion costs, effectiveness rates and budgets.
 
 </div>
 

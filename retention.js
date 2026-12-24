@@ -15,6 +15,14 @@ function amount(name, label, initial) {
       required value="${initial}"></span></label>`;
 }
 
+function effectiveness(id, label, initial) {
+  return `<label>${label}
+    <input type="range" min="0" max="100" step="1" name="${id}" value="${initial}"
+      aria-label="${label} effectiveness" aria-describedby="effect-help">
+    <strong aria-hidden="true"></strong>
+  </label>`;
+}
+
 const form = document.createElement('form');
 form.className = 'retention-plan';
 form.autocomplete = 'off';
@@ -33,8 +41,15 @@ form.innerHTML = `
       ${amount('budget', 'Total', 10000)}
     </fieldset>
   </div>
+  <div class="effects">
+    <div id="effect-help"><strong>Effectiveness</strong> is the share of customers who would have left but stay because of the offer.</div>
+    <div>
+      ${effectiveness('effect1', 'Promotion 1', 20)}
+      ${effectiveness('effect2', 'Promotion 2', 50)}
+    </div>
+  </div>
   <div class="retention-actions">
-    <span>Choose an offer for each group.</span>
+    <span>Each of the nine cells represents <strong>100 customers</strong> with the same value and risk of leaving.</span>
     <button type="reset">Reset</button>
   </div>
   <div class="retention-total" role="status">
@@ -42,10 +57,20 @@ form.innerHTML = `
     <div class="track" aria-hidden="true"><span></span></div>
     <div><span class="calculation"></span><span class="limit"></span></div>
   </div>
+  <div class="outcomes" role="status" aria-atomic="true">
+    <div><span>Loss without offers</span><strong class="baseline"></strong><small class="before-count"></small></div>
+    <div><span>Total expected loss</span><strong class="expected"></strong><small class="after-count"></small></div>
+    <div class="result"><span class="result-label"></span><strong class="savings"></strong><small>vs doing nothing</small></div>
+  </div>
+  <p class="loss-detail"></p>
   <p class="comparison"></p>`;
 const summary = form.querySelector('.retention-total');
 const comparison = form.querySelector('.comparison');
-const fields = [...form.querySelectorAll('input')];
+const fields = [...form.querySelectorAll('input[type=number]')];
+const sliders = [...form.querySelectorAll('input[type=range]')];
+const outcomes = form.querySelector('.outcomes');
+const detail = form.querySelector('.loss-detail');
+const people = new Intl.NumberFormat('en-IE', {maximumFractionDigits: 2});
 
 table.className = 'retention';
 table.setAttribute('aria-label', 'Offers by risk of leaving and customer value');
@@ -74,34 +99,67 @@ for (const row of table.tBodies[0].rows) {
 summary.before(table);
 example.replaceWith(form);
 
-// Compare the two promotions for the same group, without assuming either will work.
-function compareOffers(prices, value) {
-  const group = choices.at(-1);
+// Compare offers for the high-risk, high-value cell, regardless of the selected plan.
+function compareOffers(prices, value, rates) {
+  const {expectedDepartures} = choices.at(-1);
+  const leaving = rates.map(rate => people.format(expectedDepartures * (100 - rate) / 100));
+  const lead = `In the high-risk, high-value cell, expected departures are ${leaving[0]} without an offer, ${leaving[1]} with Promotion 1 and ${leaving[2]} with Promotion 2. `;
   const extra = Math.abs(prices[2] - prices[1]) * groupSize;
-  if (!extra) return 'Both promotions cost the same. Which one would persuade more customers to stay?';
+  if (!extra) return lead + 'Both promotions cost the same.';
   const [higher, lower] = prices[2] > prices[1] ? [2, 1] : [1, 2];
-  const intro = `For the ${groupSize} high-value customers at high risk, Promotion ${higher} costs ${money(extra)} more than Promotion ${lower}. `;
-  if (!value) return intro + 'With no loss per customer, retaining customers cannot cover the extra cost.';
-  const needed = Math.ceil(extra / value);
-  if (needed > group.expectedDepartures) {
-    return intro + `Even keeping all ${group.expectedDepartures} customers expected to leave would save only ${money(group.expectedDepartures * value)}.`;
+  if (expectedDepartures * value < extra) {
+    return lead + `Even keeping everyone who would leave cannot cover the extra ${money(extra)} for Promotion ${higher}.`;
   }
-  return intro + `At ${money(value)} per customer, the more expensive offer needs to keep ${needed} more ${needed === 1 ? 'customer' : 'customers'} to break even.`;
+  const needed = Math.ceil(extra / value);
+  return lead + `Promotion ${higher} needs to keep ${needed} more ${needed === 1 ? 'customer' : 'customers'} than Promotion ${lower} to cover the extra ${money(extra)}.`;
+}
+
+function showOutcomes(baseline, lostProfit, spend, before, after) {
+  const expected = lostProfit + spend;
+  const savings = baseline - expected;
+  const sign = savings > 0 ? '+' : savings < 0 ? '−' : '';
+  outcomes.dataset.result = savings > 0 ? 'gain' : savings < 0 ? 'loss' : 'even';
+  const display = (selector, value) => { outcomes.querySelector(selector).textContent = value; };
+  display('.baseline', money(baseline));
+  display('.expected', money(expected));
+  display('.before-count', people.format(before) + ' expected to leave');
+  display('.after-count', people.format(after) + ' expected to leave');
+  display('.result-label', savings > 0 ? 'Net savings' : savings < 0 ? 'Extra cost' : 'Break-even');
+  display('.savings', sign + money(Math.abs(savings)));
+  detail.textContent = `Total expected loss = ${money(lostProfit)} in lost profit + ${money(spend)} in promotions.`;
 }
 
 function updatePlan() {
   // Use integer cents so a plan that exactly fits the budget shows no overrun.
   const cents = field => Math.round(field.valueAsNumber * 100);
   const valid = fields.every(field => field.validity.valid &&
-    Number.isSafeInteger(cents(field) * groupSize * choices.length));
+    Number.isSafeInteger(cents(field) * groupSize * choices.length * 100));
+  const rates = [0, ...sliders.map(slider => {
+    const label = slider.value + '%';
+    slider.nextElementSibling.textContent = label;
+    slider.setAttribute('aria-valuetext', label);
+    return slider.valueAsNumber;
+  })];
   const counts = [0, 0, 0];
   const values = tiers.map(tier => cents(form.elements[tier.toLowerCase()]));
+  // Accumulate in hundredths of a cent, rounding only the final expected loss.
+  let baseline = 0, lostHundredths = 0, before = 0, afterHundredths = 0;
   for (const {select, loss, tier, expectedDepartures} of choices) {
     select.dataset.offer = select.value;
     counts[select.value] += groupSize;
-    loss.textContent = valid ? money(expectedDepartures * values[tier]) + ' at risk' : '—';
+    if (!valid) {
+      loss.textContent = '—';
+      continue;
+    }
+    const atRisk = expectedDepartures * values[tier];
+    const remainingPercent = 100 - rates[select.value];
+    baseline += atRisk;
+    lostHundredths += atRisk * remainingPercent;
+    before += expectedDepartures;
+    afterHundredths += expectedDepartures * remainingPercent;
+    loss.textContent = money(atRisk) + ' without offer';
   }
-  summary.hidden = !valid;
+  summary.hidden = outcomes.hidden = detail.hidden = !valid;
   if (!valid) {
     comparison.textContent = 'Enter a valid euro amount in each field, starting at zero, with up to two decimal places.';
     return;
@@ -120,7 +178,8 @@ function updatePlan() {
     `${counts[1]} × ${money(prices[1])} + ${counts[2]} × ${money(prices[2])}`;
   const fraction = budget > 0 ? Math.min(total / budget, 1) : Number(total > 0);
   summary.querySelector('.track span').style.width = (100 * fraction) + '%';
-  comparison.textContent = compareOffers(prices, values[2]);
+  showOutcomes(baseline, Math.round(lostHundredths / 100), total, before, afterHundredths / 100);
+  comparison.textContent = compareOffers(prices, values[2], rates);
 }
 
 form.addEventListener('input', updatePlan);

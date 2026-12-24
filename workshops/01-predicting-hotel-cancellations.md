@@ -43,6 +43,7 @@ Run the script and give me a link to the report.
 ```text
 Write a new Python script that trains and tests an XGBoost model
 to estimate the probability of cancellation for each booking.
+Save the model and its preprocessing for the booking form.
 
 Have the script generate a standalone, interactive HTML report.
 Give me a slider to set the cancellation threshold from 0% to 100%,
@@ -57,6 +58,10 @@ on the same chart and mark the current setting.
 In a separate section of the report, explain what false positives
 and false negatives mean for the front desk, what each mistake
 could cost the hotel and which metric matters most here.
+
+Add a bar chart ranking every booking feature by its importance
+to XGBoost. Use total gain, group categories from the same feature
+and explain in plain English which details the model relies on most.
 
 Run the script, test the slider and give me a link to the report.
 ```
