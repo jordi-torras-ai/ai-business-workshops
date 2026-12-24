@@ -15,13 +15,12 @@ filenames and organise the files into subfolders.
 Write a Python script that runs a local web app. Use the model
 sentence-transformers/all-MiniLM-L6-v2 from Hugging Face.
 
-Let me type a sentence and see its full embedding vector.
+Let me type any sentence and see its full embedding vector.
 Show the number of dimensions and the value of every component.
 Also show the vector as a grid with one square per number.
 Use blue for negative values and orange for positive ones.
 
-Start with “Can I take my dog on the plane?”
-Run the script, test the app and give me the local link.
+Run the script and open the app in my browser.
 ```
 
 ## 2. Compare two sentences
