@@ -2,9 +2,11 @@
 
 *Jordi Torras*
 
-A passenger asks, **“Can I take my dog on the plane?”** The [Ryanair Help Centre](https://help.ryanair.com/hc/en-gb) lists the question [“Does Ryanair carry animals?”](https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals) The two questions have no words in common.
+Companies publish answers to **frequently asked questions (FAQs)** so customers can solve common problems on their own. A keyword search can miss the right answer if the words a customer types don’t appear in the FAQ.
 
-We’ll use [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) to turn each question into a list of 384 numbers called an **embedding**. We can then compare the passenger’s question with hundreds of FAQ titles and rank them by similarity.
+An **embedding** is a list of numbers that represents the meaning of a piece of text. Questions with similar meanings tend to have similar embeddings. **Semantic search** uses this similarity to find relevant FAQs even when the wording differs.
+
+We’ll build a semantic search tool using FAQs from the [Ryanair Help Centre](https://help.ryanair.com/hc/en-gb). It will compare the embedding of a passenger’s question with those of the published FAQs and show the three closest matches with Ryanair’s answers.
 
 ## 1. See the embedding of a sentence
 
