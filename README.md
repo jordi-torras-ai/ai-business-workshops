@@ -76,3 +76,13 @@ Passengers often use different words from the airline’s help centre. Can we st
 3. Search the English Ryanair FAQs and compare the three closest matches.
 
 [Read the prompts on GitHub](workshops/06-building-a-semantic-search-system.md) · [Ryanair Help Centre](https://help.ryanair.com/hc/en-gb) · [Embedding model](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
+
+## [Workshop 7 — Building an AI assistant for hotel reception](https://jordi-torras-ai.github.io/ai-business-workshops/07-hotel-reception-assistant/)
+
+INN Hotels wants to sort guest emails in several languages and draft replies for reception staff to review.
+
+1. Set up an OpenAI API key with Codex and Google Chrome.
+2. Analyse a guest email, draft a reply in the guest’s language and flag facts to check.
+3. Process 100 fictional emails, review the results in a dashboard and estimate the API cost per email.
+
+[Read the prompts on GitHub](workshops/07-hotel-reception-assistant.md) · [OpenAI API pricing](https://developers.openai.com/api/docs/pricing/)
