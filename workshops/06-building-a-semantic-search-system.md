@@ -38,13 +38,10 @@ Calculate the cosine similarity between the two vectors.
 Show the score from −1 to 1 and update it when I edit either
 sentence.
 
-Start with “Can I take my dog on the plane?” and
-“Does Ryanair carry animals?”
-
 Run the script, test the app and give me the local link.
 ```
 
-**Try it.** Make the two sentences identical. Then replace the second one with “I want to change my seat.” How does the score change?
+**Try it.** Enter the same sentence twice. Then rephrase the second sentence without changing its meaning. Finally, change the topic. How does the score change each time?
 
 ## 3. Search the airline’s FAQs
 
