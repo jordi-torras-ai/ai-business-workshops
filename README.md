@@ -55,3 +55,14 @@ We’re a bank. We want to predict which customers are likely to leave.
 In the [promotion simulator](https://jordi-torras-ai.github.io/ai-business-workshops/04-predicting-customer-churn/#simulator), adjust customer values, promotion costs, effectiveness and the budget. Choose an offer for each group and compare the total expected loss with what the bank would lose by doing nothing.
 
 [Read the prompts on GitHub](workshops/04-predicting-customer-churn.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/gauravtopre/bank-customer-churn-dataset)
+
+## [Workshop 5 — Recognising handwritten digits](https://jordi-torras-ai.github.io/ai-business-workshops/05-recognising-handwritten-digits/)
+
+Train three neural networks to read handwritten digits and follow a prediction from the pixels to the ten output neurons.
+
+1. Download MNIST and explore the pixels in a handwritten digit.
+2. Compare test accuracy, training time and parameter counts for networks with 20, 50 and 100 neurons.
+3. Draw a digit and switch models to compare all ten probabilities.
+4. Export the drawing and selected network to Excel. Edit a pixel and watch the formulas recalculate the prediction.
+
+[Read the prompts on GitHub](workshops/05-recognising-handwritten-digits.md) · [View the dataset in Keras](https://keras.io/api/datasets/mnist/)
