@@ -45,19 +45,19 @@ Run the script, test the app and give me the local link.
 
 ## 3. Search the airline’s FAQs
 
-In a test run, we found **329 distinct questions with answers** in [Ryanair’s English help articles](https://help.ryanair.com/api/v2/help_center/en-gb/articles.json?per_page=100). The count can change as the airline updates its help centre.
+In a test run, we found **329 distinct questions with answers** in the [Ryanair Help Centre](https://help.ryanair.com/hc/en-gb). The count can change as the airline updates its help centre.
 
 ```text
 Write a new Python script that adds a search page to the app.
 
-Download the English articles from the Ryanair Help Centre.
-Start here and follow next_page until you have all the pages.
+Find the most effective way to collect all the English FAQs
+from Ryanair’s Help Centre. Briefly explain why you chose it.
 
-https://help.ryanair.com/api/v2/help_center/en-gb/articles.json?per_page=100
+https://help.ryanair.com/hc/en-gb
 
-Keep distinct titles that end in a question mark and have an
-answer. Save each question, its answer and the original link
-locally and reuse them on later runs. Show how many FAQs we have.
+Have the script download each question, its answer and the
+original link. Remove duplicates, save the FAQs locally and
+reuse them on later runs. Show how many FAQs we have.
 
 Use the same model to embed the questions once and save the
 vectors. When I type a search, embed it and use cosine similarity
