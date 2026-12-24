@@ -1,29 +1,68 @@
-.retention { margin-bottom: 0 }
-.retention caption { text-align: left; margin-bottom: 14px; color: #43566b }
+#simulator { scroll-margin-top: 20px }
+.retention-plan { font-variant-numeric: tabular-nums }
+.retention-inputs { display: grid; grid-template-columns: 3fr 2fr 1fr; gap: 20px; margin: 20px 0 16px }
+.retention-inputs fieldset { display: flex; min-width: 0; gap: 8px; padding: 0; border: 0; margin: 0 }
+.retention-inputs legend {
+  margin-bottom: 5px; padding: 0; color: #142e43; font-size: 16px; font-weight: 650;
+}
+.retention-inputs label { flex: 1; min-width: 0; font-size: 14px; color: #43566b }
+.retention-inputs label > span {
+  display: flex; align-items: center; gap: 5px; padding: 0 0 0 9px;
+  margin-top: 3px; border: 1px solid #b0bfce; border-radius: 6px; background: white;
+}
+.retention-inputs input {
+  min-width: 0; width: 100%; padding: 8px 3px 8px 0; border: 0;
+  background: transparent; color: #142e43; line-height: 1.3;
+  font-family: inherit; font-size: 17px; font-weight: 600; outline: 0;
+}
+.retention-inputs label > span:focus-within, .retention select:focus-visible {
+  outline: 3px solid #0b79bd; outline-offset: 2px;
+}
+.retention-inputs label > span:has(:invalid) { border-color: #bc3200; background: #fff3ef }
+.retention-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px }
+.retention-actions button { position: static }
+.retention { margin: 0 }
 .retention th:first-child, .retention td:first-child { width: 21% }
-.retention td, .retention th { padding: .6em .5em }
+.retention td, .retention th { padding: .5em .55em }
 .retention select {
-  width: 100%; font: inherit; font-size: 16px; font-weight: 550; padding: 9px;
+  width: 100%; font: inherit; font-size: 16px; font-weight: 550; padding: 7px; min-height: 36px;
   border: 1px solid #c8d0d7; border-radius: 6px; cursor: pointer;
   color: #43566b; background-color: white;
 }
-.retention select:focus-visible { outline: 3px solid #0b79bd; outline-offset: 2px }
 .retention select[data-offer="1"] { color: #005861; background-color: #e4f6f4; border-color: #8bc6c0 }
 .retention select[data-offer="2"] { color: #893b00; background-color: #fff0dc; border-color: #eeb36a }
+.retention small { display: block; color: #45596a; text-align: center; margin-top: 3px; font-size: 14px }
 .retention-total {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 15px; margin: 0 0 22px; background: #142e43; color: white; border-radius: 0 0 6px 6px;
+  --indicator: #90e7d2; background: #142e43; color: white; padding: 13px 18px;
+  margin-bottom: 18px; border-radius: 0 0 6px 6px; font-size: 15px; overflow-wrap: anywhere;
 }
-.retention-total output { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; font-variant-numeric: tabular-nums }
-.retention-total strong { font-size: 1.18em }
-.retention-total button { position: static }
-@media screen and (max-width: 700px) {
-  .retention, .retention caption, .retention tbody, .retention tr { display: block }
+.retention-total[data-over="true"] { --indicator: #ffb595 }
+.retention-total > div { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 15px; flex-wrap: wrap }
+.retention-total strong { font-size: 20px }
+.retention-total .balance { color: var(--indicator) }
+.retention-total .track { height: 7px; border-radius: 8px; margin: 9px 0; background: #40596c; overflow: hidden }
+.retention-total .track span { height: 100%; border-radius: inherit; background: var(--indicator) }
+@media screen and (max-width: 760px) {
+  .retention-inputs { grid-template-columns: 2fr 1fr; gap: 12px }
+  .retention-inputs fieldset:first-child { grid-column: 1 / -1 }
+  .retention-inputs legend { font-size: 15px }
+  .retention-inputs label { font-size: 13px }
+  .retention-inputs label > span { padding-left: 6px; gap: 2px }
+  .retention, .retention tbody, .retention tr { display: block }
   .retention thead { display: none }
   .retention td:first-child { display: block; width: auto; font-size: 16px; background: #edf2f6 }
   .retention td:first-child::before { content: 'Risk of leaving · ' }
   .retention td:not(:first-child) {
-    display: grid; align-items: center; grid-template-columns: 1fr minmax(133px, 49%); gap: 6px; font-size: 15px;
+    display: grid; grid-template-columns: 1fr minmax(133px, 49%); column-gap: 6px; font-size: 15px;
   }
-  .retention td:not(:first-child)::before { content: attr(data-value) }
+  .retention td:not(:first-child)::before { content: attr(data-value); font-weight: 550 }
+  .retention select { grid-column: 2; grid-row: 1 / 3; align-self: center; min-height: 41px }
+  .retention small { text-align: left; margin: 0; font-size: 13px }
+  .retention-total { padding: 12px; font-size: 14px }
+  .retention-total strong { font-size: 17px }
+}
+@media print {
+  .retention-total { background: white; color: #142e43; border: 1px solid #b0bfce }
+  .retention-total .balance { color: inherit }
+  .retention-total .track { display: none }
 }

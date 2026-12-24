@@ -50,6 +50,6 @@ We’re a bank. We want to predict which customers are likely to leave.
 3. Compare logistic regression, a decision tree, a random forest and XGBoost.
 4. Enter a customer’s details in a local HTML app and choose a model to estimate the probability of leaving.
 
-For the class discussion, choose an offer for each group of customers based on their value and their risk of leaving. The table shows how much the bank would spend.
+In the [promotion simulator](https://jordi-torras-ai.github.io/ai-business-workshops/04-predicting-customer-churn/#simulator), set the loss per customer, the cost of each offer and the total budget. Choose an offer for each group and see whether the bank can afford the plan.
 
 [Read the prompts on GitHub](workshops/04-predicting-customer-churn.md) · [View the dataset on Kaggle](https://www.kaggle.com/datasets/gauravtopre/bank-customer-churn-dataset)

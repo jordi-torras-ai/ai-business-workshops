@@ -72,11 +72,15 @@ Run the script, check that the app gives the same predictions
 as the four Python models and give me a link to the app.
 ```
 
+<div id="simulator">
+
 ## Who should get a promotion?
 
-For this discussion, assume **100 customers in each group**. Customer value is the profit the bank expects to earn if a customer stays. The values, risks and promotion costs below are examples.
+Each group has **100 customers**. The amount at risk is the profit the bank expects to lose if it does nothing. All figures are examples.
 
-The bank can **do nothing**, spend **€10** per customer on **Promotion 1** or spend **€50** per customer on **Promotion 2**.
+<div class="retention-example">
+
+The bank has **€10,000** to spend. It can do nothing, spend **€10** per customer on **Promotion 1** or spend **€50** per customer on **Promotion 2**.
 
 | Risk of leaving | Low value (€50) | Medium value (€200) | High value (€500) |
 | --- | --- | --- | --- |
@@ -84,10 +88,16 @@ The bank can **do nothing**, spend **€10** per customer on **Promotion 1** or 
 | Medium (30%) | Do nothing | Promotion 1 | Promotion 1 |
 | High (60%) | Do nothing | Promotion 1 | Promotion 2 |
 
-**Total spend is €8,000** for 300 customers on Promotion 1 and 100 on Promotion 2.
+**Total spend is €8,000** for 300 customers on Promotion 1 and 100 on Promotion 2. That leaves **€2,000** in the budget.
 
 Look at the row with a **60% risk of leaving**. Without an offer, we expect 60 customers in each group to leave. That puts €3,000 of profit at risk in the low-value group, €12,000 in the medium-value group and €30,000 in the high-value group.
 
 For the 100 high-value customers at high risk, Promotion 2 costs €4,000 more than Promotion 1. At €500 per customer, **eight more customers would have to stay** to cover the extra cost.
 
-Would the more expensive offer keep those eight customers? The model estimates who might leave. To find out which offer works, we could randomly assign customers within each group to the three options and compare the percentage who stay.
+[Try the interactive simulator](https://jordi-torras-ai.github.io/ai-business-workshops/04-predicting-customer-churn/#simulator) with different customer values, promotion costs and budgets.
+
+</div>
+
+How could we tell whether an offer persuaded customers to stay? We could randomly assign customers within each group to the three options and compare the percentage who stay.
+
+</div>
