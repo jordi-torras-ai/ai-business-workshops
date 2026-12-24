@@ -1,6 +1,6 @@
 # Workshop 1 — Predicting hotel cancellations
 
-*AI as a Strategic Business Tool · EADA · Jordi Torras*
+*Jordi Torras*
 
 INN Hotels Group runs several hotels in Portugal. Online booking sites made it easy for guests to find competing hotels that let them reserve a room without paying in advance. To stay competitive, INN dropped its prepayment requirement. In the months that followed, cancellations rose. When guests cancel a day or two before check-in, the hotel often has to cut the rate to fill the room.
 

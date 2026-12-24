@@ -16,7 +16,7 @@ function page(title, body, scripts = '') {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escape(title)} · EADA</title>
+  <title>${escape(title)} · Jordi Torras</title>
   <style>${css}</style>
 </head>
 <body>
@@ -59,7 +59,7 @@ for (const file of files) {
 
 const course = 'AI as a Strategic Business Tool';
 await writeFile(site + '/index.html', page(course, `
-  <header><span>EADA Business School</span><span>Jordi Torras</span></header>
+  <header><span>Jordi Torras</span></header>
   <article class="catalog">
     <h1>${course}</h1>
     ${items.join('\n')}

@@ -1,6 +1,6 @@
 # AI as a Strategic Business Tool
 
-**EADA Business School · Jordi Torras**
+**Jordi Torras**
 
 ## [Workshop 1 — Predicting hotel cancellations](https://jordi-torras-ai.github.io/ai-business-workshops/01-predicting-hotel-cancellations/)
 
