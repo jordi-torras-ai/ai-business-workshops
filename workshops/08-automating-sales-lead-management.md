@@ -52,7 +52,13 @@ when the key expires without showing the key.
 
 ## 2. Build the CRM
 
-Laravel runs the application, Filament provides the administration screens and PostgreSQL stores the data. The four asterisks below are a temporary password for this local demo only.
+We’ll use three tools to build the CRM. Here’s what each one does when a new email arrives.
+
+- [Laravel](https://laravel.com/php) is a framework for building web applications in PHP. Our Laravel app checks the inbox every minute and matches each message to a new or existing lead.
+- [Filament](https://filamentphp.com/) is a toolkit for building screens in Laravel. It gives the sales team a table where they can read messages, filter by intent and correct a label.
+- [PostgreSQL](https://www.postgresql.org/about/) is a relational database. It stores companies, leads and messages in linked tables so the team can see a contact’s entire email history.
+
+The four asterisks below are a temporary password for this local demo only.
 
 ```text
 Build a Laravel application with Filament and PostgreSQL.
