@@ -20,9 +20,9 @@ We’ll use **United of Omaha’s Living Promise level benefit** as the competin
 Imagine we work for a life insurer in Ohio. We want to estimate
 a competitor’s monthly premium from a partial rate table.
 
-Start with an empty project folder. Choose the filenames and
-organise the work into subfolders. Give each step its own Python
-script and standalone HTML page.
+Work in the current project folder. Use your judgment to choose
+clear filenames and organise the files into subfolders. Give each
+step its own Python script and standalone HTML page.
 
 Write a Python script that downloads this CSV and saves it locally.
 
