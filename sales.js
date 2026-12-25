@@ -21,33 +21,15 @@
   const setAlias = document.createElement('a');
   setAlias.href = '#sales-alias';
   setAlias.textContent = 'Set the sales alias';
-  const email = new Image();
-  email.alt = 'Use the address in the Sales alias field in step 1.';
-  let renderedAlias = null;
+  const email = document.createElement('a');
 
   function showRecipient(alias) {
-    if (alias === renderedAlias) return;
-    renderedAlias = alias;
     if (!alias) {
       recipient.replaceChildren(defaultRecipient + ' ', setAlias);
-      email.removeAttribute('src');
       return;
     }
-    // Generate a sharp PNG locally, without putting the alias in an image request.
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    const scale = 3;
-    const font = '650 22px system-ui, sans-serif';
-    ctx.font = font;
-    const width = Math.ceil(ctx.measureText(alias).width) + 4;
-    email.width = width;
-    canvas.width = width * scale;
-    canvas.height = 34 * scale;
-    ctx.scale(scale, scale);
-    ctx.font = font;
-    ctx.fillStyle = '#164e79';
-    ctx.fillText(alias, 2, 24);
-    email.src = canvas.toDataURL('image/png');
+    email.textContent = alias;
+    email.href = 'mailto:' + alias + '?subject=Workshop%208';
     recipient.replaceChildren('Email ', email);
   }
 
