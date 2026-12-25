@@ -6,24 +6,28 @@
     { key: 'account', label: 'Google account', example: 'owner@example.com' },
     { key: 'alias', label: 'Sales alias', example: 'sales@example.com' },
   ];
+  const placeholders = new RegExp(addresses.map(({ example }) => example.replaceAll('.', '\\.')).join('|'), 'g');
   const prompts = Array.from(document.querySelectorAll('pre code'), code => [code, code.textContent]);
   const form = document.createElement('div');
   form.className = 'mail-settings';
 
   function update() {
-    const complete = addresses.every(({ input }) => input.value && input.checkValidity());
-    for (const [code, original] of prompts) {
-      let text = original;
-      if (complete) {
-        for (const { example, input } of addresses) {
-          text = text.replaceAll(example, () => input.value);
-        }
-      }
-      code.textContent = text;
+    const values = new Map();
+    for (const { example, input } of addresses) {
+      if (input.value && input.validity.valid) values.set(example, input.value);
     }
-    note.textContent = complete
-      ? 'Check both addresses before copying the prompts. The Markdown download uses example addresses.'
-      : 'Enter both email addresses to personalise the prompts on this page. The Markdown download uses example addresses.';
+    for (const [code, original] of prompts) {
+      // Substitute once so an address that matches the other example stays intact.
+      code.textContent = original.replace(placeholders, example => values.get(example) ?? example);
+    }
+    const missing = addresses.filter(({ example }) => !values.has(example));
+    let hint = 'Check both addresses before copying the prompts.';
+    if (missing.length === addresses.length) {
+      hint = 'Each complete email address updates the prompts as you type.';
+    } else if (missing.length) {
+      hint = 'Enter a full email address for ' + missing[0].label + ' to replace the remaining example.';
+    }
+    note.textContent = hint + ' The Markdown download uses example addresses.';
   }
 
   for (const item of addresses) {
@@ -43,6 +47,7 @@
     }
     item.input = input;
     input.addEventListener('input', update);
+    input.addEventListener('change', update);
     label.append(input);
     form.append(label);
   }
@@ -50,5 +55,6 @@
   if (hash.has('account') || hash.has('alias')) {
     history.replaceState(null, '', location.pathname + location.search);
   }
+  window.addEventListener('pageshow', update);
   update();
 })();
