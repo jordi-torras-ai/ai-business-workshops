@@ -1,21 +1,44 @@
-// Populate only the visible prompts. The downloadable Markdown keeps example addresses.
+// Personalise the page locally. The downloadable Markdown keeps example addresses.
 (() => {
   const note = document.querySelector('#address-note');
   const hash = new URLSearchParams(location.hash.slice(1));
+  const salesAlias = { key: 'alias', label: 'Sales alias', example: 'sales@example.com' };
   const addresses = [
     { key: 'account', label: 'Google account', example: 'owner@example.com' },
-    { key: 'alias', label: 'Sales alias', example: 'sales@example.com' },
+    salesAlias,
   ];
   const placeholders = new RegExp(addresses.map(({ example }) => example.replaceAll('.', '\\.')).join('|'), 'g');
   const prompts = Array.from(document.querySelectorAll('pre code'), code => [code, code.textContent]);
   const form = document.createElement('div');
   form.className = 'mail-settings';
+  const activityLink = document.createElement('a');
+  activityLink.href = '#class-activity';
+  activityLink.textContent = 'Class activity ↓';
+  document.querySelector('header .back').after(activityLink);
+
+  const recipient = document.querySelector('#sales-recipient');
+  const defaultRecipient = recipient.textContent;
+  const setAlias = document.createElement('a');
+  setAlias.href = '#sales-alias';
+  setAlias.textContent = 'Set the sales alias';
+  const email = document.createElement('a');
+
+  function showRecipient(alias) {
+    if (!alias) {
+      recipient.replaceChildren(defaultRecipient + ' ', setAlias);
+      return;
+    }
+    email.textContent = alias;
+    email.href = 'mailto:' + alias + '?subject=Workshop%208';
+    recipient.replaceChildren('Email ', email);
+  }
 
   function update() {
     const values = new Map();
     for (const { example, input } of addresses) {
       if (input.value && input.validity.valid) values.set(example, input.value);
     }
+    showRecipient(values.get(salesAlias.example));
     for (const [code, original] of prompts) {
       // Substitute once so an address that matches the other example stays intact.
       code.textContent = original.replace(placeholders, example => values.get(example) ?? example);
@@ -34,6 +57,7 @@
     const label = document.createElement('label');
     label.textContent = item.label;
     const input = document.createElement('input');
+    input.id = item.key === 'alias' ? 'sales-alias' : 'google-account';
     input.type = 'email';
     input.autocomplete = 'off';
     input.spellcheck = false;

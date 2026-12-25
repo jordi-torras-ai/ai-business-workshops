@@ -122,15 +122,25 @@ Start the app and scheduler. Test both ways of checking mail
 and give me the local link and instructions for restarting them.
 ```
 
-**Try it in class**
+<section id="class-activity">
 
-Email the consultancy from your university account. Choose one of these roles and write a short fictional message in your own words. Leave the role out of the email.
+### Try it in class
 
-- **Buyer** — Ask for a quote to automate invoice processing.
-- **Supplier** — Offer to sell the consultancy your software.
-- **Partner** — Suggest a joint project for a client.
+<p id="sales-recipient">Use the sales address your instructor shares.</p>
 
-Compare your intent with the badge and summary in the Messages table. Send a follow-up from the same address with a different request. Does the label change? Filter by **Buying** to see which messages the sales team should review first.
+From your university account, write a short email to the AI consultancy. Choose a role and leave its name out of the message.
+
+- **Buyer** Ask for a quote to automate invoice processing.
+- **Supplier** Offer to sell the consultancy your software.
+- **Partner** Suggest a joint project for a client.
+
+Use fictional details. OpenAI will analyse the text. Your address and message may appear on the classroom screen.
+
+Compare your intent with the label and summary in **Messages**. Send a **follow-up** from the same address with a different request. Does the label change?
+
+</section>
+
+Filter by **Buying** to see which messages the sales team should review first. Check how the number of records changes as more emails arrive.
 
 | Incoming email | Companies | Leads | Messages |
 | --- | ---: | ---: | ---: |
